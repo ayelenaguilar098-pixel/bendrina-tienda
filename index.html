@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dce8">
+<title>Bendrina | Tienda</title>
+<style>
+:root{--pink:#f7dce7;--pink2:#fff3f7;--rose:#b85f83;--ink:#49343e;--muted:#8c737d;--line:#f0dce4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#fffafb;color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#f9e2eb,#fff5f8);padding:24px 18px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-family:Georgia,serif;font-size:43px;letter-spacing:2px;color:#a64f74;margin:0}.sub{font-size:12px;letter-spacing:3px;color:#986b7d;margin-top:5px}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px;background:#fff}
+nav button,.pill{border:1px solid #edcbd9;background:#fff7fa;color:#98516e;border-radius:22px;padding:9px 15px;cursor:pointer}
+.hero{max-width:1050px;margin:20px auto;padding:35px 22px;border-radius:22px;background:linear-gradient(120deg,#f8e1eb,#fff5f8);text-align:center}
+.hero h1{font:32px Georgia,serif;margin:0 0 10px;color:#9e4d70}.hero p{color:#765b66;margin:0}
+main{max-width:1100px;margin:25px auto;padding:0 16px}.section-head{text-align:center;margin:32px 0 20px}.section-head h2{font:27px Georgia,serif;color:#a65377;margin:0 0 7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:16px}
+.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #a45c7710}
+.photo{height:190px;background:#fff0f5;display:flex;align-items:center;justify-content:center;color:#c28aa0;font-size:42px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}.info{padding:13px}.info h3{margin:0 0 7px;font-size:16px}.desc{font-size:12px;color:var(--muted);min-height:30px}.price{font-weight:bold;color:#a34d73;margin:10px 0}.add{width:100%;border:0;border-radius:20px;padding:10px;background:#bd6b8d;color:white;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:35px}.footer{text-align:center;padding:35px 15px;background:#fff1f6;color:#896c79;margin-top:45px;font-size:13px}
+.cart-fab{position:fixed;right:17px;bottom:17px;background:#ad587b;color:white;border:0;border-radius:30px;padding:14px 18px;box-shadow:0 5px 18px #6e304955;cursor:pointer}
+.panel{display:none;position:fixed;inset:0;background:#0006;z-index:5;justify-content:center;align-items:center;padding:12px}.panel.open{display:flex}.dialog{background:white;border-radius:18px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:20px}
+.dialog h2{font:24px Georgia,serif;color:#a65377;margin-top:0}.close{float:right;border:0;background:none;font-size:24px;cursor:pointer;color:#9a6a7d}
+input,textarea,select{width:100%;padding:11px;border:1px solid #e8cbd7;border-radius:10px;margin:5px 0 12px;font:inherit;color:var(--ink)}label{font-size:13px;color:#765b66}
+.action{border:0;border-radius:20px;padding:11px 16px;background:#b85f83;color:white;cursor:pointer}.secondary{background:#f8e6ee;color:#92516d}.row{display:flex;gap:8px}.row>*{flex:1}
+.small{font-size:12px;color:#927986}.admin-link{color:#a66b83;text-decoration:underline;cursor:pointer}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){.logo{font-size:37px}.hero h1{font-size:27px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:150px}}
+</style>
+</head>
+<body>
+<header><p class="logo">Bendrina</p><div class="sub">UN TOQUE DE AMOR PARA VOS ♡</div></header>
+<nav id="categories"><button data-cat="Todos">Todos</button><button data-cat="Perfumes">Perfumes</button><button data-cat="Body splash">Body splash</button><button data-cat="Cremas">Cremas</button><button data-cat="Labios">Labios</button><button data-cat="Otros">Otros</button></nav>
+<section class="hero"><h1>Pequeños gustos, grandes momentos 🎀</h1><p>Encontrá tus favoritos y armá tu pedido.</p></section>
+<main><div class="section-head"><h2>Nuestros productos</h2><div class="small">Elegí tus favoritos y consultanos por WhatsApp ♡</div></div><div id="products" class="grid"><div class="empty">Cargando productos…</div></div></main>
+<footer class="footer">Bendrina ♡<br>Gracias por apoyar nuestro emprendimiento.<br><br><span class="admin-link" id="adminOpen">Acceso administrador</span></footer>
+<button class="cart-fab" id="cartOpen">♡ Mi pedido (<span id="cartCount">0</span>)</button>
+<div class="panel" id="cartPanel"><div class="dialog"><button class="close" data-close="cartPanel">×</button><h2>Tu pedido ♡</h2><div id="cartItems"></div><p id="cartTotal"></p><label>Tu nombre (opcional)</label><input id="buyerName" placeholder="¿Cómo te llamás?"><button class="action" id="sendOrder">Enviar pedido por WhatsApp</button><p class="small">El pedido se envía para coordinar disponibilidad y entrega.</p></div></div>
+<div class="panel" id="adminPanel"><div class="dialog"><button class="close" data-close="adminPanel">×</button><h2>Administración 🎀</h2><div id="loginArea"><p class="small">Ingresá con el correo y la contraseña de administración.</p><label>Correo</label><input id="email" type="email"><label>Contraseña</label><input id="password" type="password"><button class="action" id="loginBtn">Ingresar</button><p class="small" id="loginMsg"></p></div>
+<div id="adminArea" style="display:none"><p class="small" id="adminStatus"></p><h3 id="formTitle">Agregar producto</h3><input type="hidden" id="editId"><label>Nombre</label><input id="pName" placeholder="Ej. Body splash de vainilla"><label>Descripción</label><textarea id="pDesc" rows="2"></textarea><div class="row"><div><label>Categoría</label><select id="pCat"><option>Perfumes</option><option>Body splash</option><option>Cremas</option><option>Labios</option><option>Otros</option></select></div><div><label>Precio ($)</label><input id="pPrice" type="number" min="0"></div></div><label>Foto (pegá un enlace de imagen)</label><input id="pPhoto" placeholder="https://..."><div class="row"><div><label>Stock</label><input id="pStock" type="number" min="0" value="1"></div><div><label>Permite encargo</label><select id="pOrder"><option value="true">Sí</option><option value="false">No</option></select></div></div><button class="action" id="saveProduct">Guardar producto</button> <button class="action secondary" id="cancelEdit">Limpiar</button><hr><h3>Productos cargados</h3><div id="adminProducts"></div><button class="action secondary" id="logoutBtn">Cerrar sesión</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* CONFIGURACIÓN: se completa cuando conectemos tu proyecto Supabase y WhatsApp. */
+const SUPABASE_URL = "https://xvkxpcfacofcppwjyoha.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_TiVw-n8naN310piZvo9n6A_V18vivGD";
+const WHATSAPP_NUMBER = "AGREGAR_NUMERO_SIN_SIGNOS";
+const ready = SUPABASE_URL.startsWith("https://") && (SUPABASE_ANON_KEY.startsWith("ey") || SUPABASE_ANON_KEY.startsWith("sb_publishable_"));
+const db = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let products=[], cart=[], category="Todos", session=null;
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Number(n||0).toLocaleString("es-UY");
+function showPanel(id){$(id).classList.add("open")} function hidePanel(id){$(id).classList.remove("open")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>hidePanel(b.dataset.close));
+$("cartOpen").onclick=()=>{renderCart();showPanel("cartPanel")};
+$("adminOpen").onclick=()=>showPanel("adminPanel");
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderProducts()});
+async function loadProducts(){
+ if(!db){products=[];renderProducts();$("products").innerHTML='<div class="empty">🎀 La tienda está preparada. En el próximo paso la conectamos a tu catálogo para que aparezcan tus productos.</div>';return}
+ const {data,error}=await db.from("productos").select("*").eq("activo",true).order("creado_en",{ascending:false});
+ if(error){$("products").innerHTML='<div class="empty">No se pudieron cargar los productos. Revisaremos la conexión.</div>';return}
+ products=data||[];renderProducts();
+}
+function renderProducts(){let list=category==="Todos"?products:products.filter(p=>p.categoria===category);$("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.foto_url?`<img src="${esc(p.foto_url)}" alt="">`:"♡"}</div><div class="info"><h3>${esc(p.nombre)}</h3><div class="desc">${esc(p.descripcion||"")}</div><div class="price">${money(p.precio)}</div><button class="add" data-add="${p.id}">Agregar al pedido</button></div></article>`).join(""):'<div class="empty">Todavía no hay productos en esta categoría ♡</div>';document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{let p=products.find(x=>String(x.id)===b.dataset.add);let line=cart.find(x=>x.id===p.id);line?line.qty++:cart.push({...p,qty:1});$("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)})}
+function renderCart(){$("cartItems").innerHTML=cart.length?cart.map(p=>`<div class="cart-line"><span>${esc(p.nombre)} × ${p.qty}</span><b>${money(p.precio*p.qty)}</b></div>`).join(""):'<p class="small">Todavía no agregaste productos.</p>';$("cartTotal").textContent="Total estimado: "+money(cart.reduce((s,p)=>s+p.precio*p.qty,0))}
+$("sendOrder").onclick=()=>{if(!cart.length)return alert("Agregá algún producto primero ♡");if(!/^\d{8,15}$/.test(WHATSAPP_NUMBER))return alert("Todavía falta configurar el WhatsApp de Bendrina. Lo agregamos al publicar.");let msg="Hola! Quiero hacer este pedido para Bendrina:\n"+cart.map(p=>`• ${p.nombre} x${p.qty} - ${money(p.precio*p.qty)}`).join("\n")+"\nTotal estimado: "+money(cart.reduce((s,p)=>s+p.precio*p.qty,0))+"\nNombre: "+$("buyerName").value;window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")};
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("loginBtn").onclick=async()=>{if(!db){$("loginMsg").textContent="Primero conectaremos la tienda con tu proyecto.";return}let {data,error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMsg").textContent="No se pudo ingresar. Revisá correo y contraseña.";return}session=data.session;await showAdmin()};
+async function showAdmin(){let {data,error}=await db.from("admins").select("user_id").eq("user_id",session.user.id).maybeSingle();if(error||!data){await db.auth.signOut();session=null;$("loginMsg").textContent="Esta cuenta no tiene permiso de administración.";return}$("loginArea").style.display="none";$("adminArea").style.display="block";$("adminStatus").textContent="Sesión iniciada";await loadAdminProducts()}
+async function loadAdminProducts(){let {data}=await db.from("productos").select("*").order("creado_en",{ascending:false});$("adminProducts").innerHTML=(data||[]).map(p=>`<div class="cart-line"><span>${esc(p.nombre)} · ${money(p.precio)}</span><span><button class="pill" data-edit="${p.id}">Editar</button> <button class="pill" data-del="${p.id}">Eliminar</button></span></div>`).join("")||'<p class="small">Todavía no hay productos.</p>';document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(data.find(p=>String(p.id)===b.dataset.edit)));document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.del))}
+function editProduct(p){$("editId").value=p.id;$("pName").value=p.nombre;$("pDesc").value=p.descripcion||"";$("pCat").value=p.categoria;$("pPrice").value=p.precio;$("pPhoto").value=p.foto_url||"";$("pStock").value=p.stock||0;$("pOrder").value=String(p.permite_encargo);$("formTitle").textContent="Editar producto"}
+$("cancelEdit").onclick=()=>{["editId","pName","pDesc","pPrice","pPhoto"].forEach(id=>$(id).value="");$("pStock").value=1;$("formTitle").textContent="Agregar producto"};
+$("saveProduct").onclick=async()=>{let id=$("editId").value;let payload={nombre:$("pName").value.trim(),descripcion:$("pDesc").value.trim(),categoria:$("pCat").value,precio:Number($("pPrice").value||0),foto_url:$("pPhoto").value.trim()||null,stock:Number($("pStock").value||0),permite_encargo:$("pOrder").value==="true",activo:true};if(!payload.nombre)return alert("Escribí el nombre del producto.");let q=id?db.from("productos").update(payload).eq("id",id):db.from("productos").insert(payload);let {error}=await q;if(error)return alert("No se pudo guardar. Revisaremos los permisos.");$("cancelEdit").click();await loadProducts();await loadAdminProducts();alert("Producto guardado ♡")};
+async function deleteProduct(id){if(!confirm("¿Eliminar este producto?"))return;let {error}=await db.from("productos").update({activo:false}).eq("id",id);if(error)return alert("No se pudo eliminar.");await loadProducts();await loadAdminProducts()}
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();session=null;$("adminArea").style.display="none";$("loginArea").style.display="block"};
+loadProducts();
+</script>
+</body></html>
